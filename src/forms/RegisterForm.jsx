@@ -255,13 +255,11 @@ export default function RegisterForm() {
                     onBlur={(e) => (e.target.style.borderColor = "#E5E7EB")}
                   >
                     <option value="">Select your University</option>
-                    <ul>
-                      {universities.map((uni) => (
-                        <>
-                          <option value={uni}>{uni}</option>
-                        </>
-                      ))}
-                    </ul>
+                    {universities.map((uni) => (
+                      <>
+                        <option value={uni}>{uni}</option>
+                      </>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -280,20 +278,20 @@ export default function RegisterForm() {
                   />
                   <select
                     name="department"
-                    {...register("department")}
-                    className="w-full pl-12 pr-4 py-3 border-2 rounded-lg focus:outline-none transition-colors appearance-none"
+                    {...register("department", {
+                      required: "Department is required", // Add validation
+                    })}
+                    className="w-full pl-12 pr-4 py-3 border-2 rounded-lg focus:outline-none transition-colors appearance-none focus:border-blue-800"
                     style={{ borderColor: "#E5E7EB" }}
                     onFocus={(e) => (e.target.style.borderColor = "#1A3D64")}
                     onBlur={(e) => (e.target.style.borderColor = "#E5E7EB")}
                   >
                     <option value="">Select your department</option>
-                    <ul>
-                      {departments.map((dep) => (
-                        <>
-                          <option value={dep}>{dep.toLocaleUpperCase()}</option>
-                        </>
-                      ))}
-                    </ul>
+                    {departments.map((dep) => (
+                      <option key={dep} value={dep}>
+                        {dep?.toLocaleUpperCase()}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -320,13 +318,11 @@ export default function RegisterForm() {
                     onBlur={(e) => (e.target.style.borderColor = "#E5E7EB")}
                   >
                     <option value="">Select your semester</option>
-                    <ul>
-                      {semester.map((sem) => (
-                        <>
-                          <option value={sem}>{sem}st Semester</option>
-                        </>
-                      ))}
-                    </ul>
+                    {semester.map((sem) => (
+                      <>
+                        <option value={sem}>{sem}st Semester</option>
+                      </>
+                    ))}
                   </select>
                 </div>
               </div>

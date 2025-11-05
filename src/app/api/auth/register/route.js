@@ -11,6 +11,8 @@ export const POST = async (req) => {
     const { name, email, password, universityDetails, profileImage } =
       await req.json();
 
+    console.log("data: ", name, email, password, universityDetails);
+
     // Basic field validation
     if (!name || !email || !password) {
       return Response.json(

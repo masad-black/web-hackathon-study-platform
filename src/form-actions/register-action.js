@@ -11,13 +11,13 @@ export default async function registerNewUser(formData, profileImage) {
     universityDetails: {
       department: formData.department,
       university: formData.university,
-      semester: formData.sementer,
+      currentSemester: formData.sementer,
     },
   };
 
-  const res = axios.post("api/auth/register", {
-    ...data,
-  });
+  const res = await axios.post("/api/auth/register", data);
+
+  console.log("res: ", res);
 
   return true;
 }

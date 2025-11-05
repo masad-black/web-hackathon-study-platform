@@ -5,6 +5,7 @@ import { BookOpen, Users, Home, Search, User } from "lucide-react";
 import Link from "next/link";
 
 import Profile from "@/components/Profile";
+import { SessionProvider } from "next-auth/react";
 
 const Sidebar = ({ children }) => {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -81,17 +82,19 @@ const Sidebar = ({ children }) => {
       </aside>
 
       {/* Main Content Area */}
-      <main
-        className="flex-1 overflow-auto"
-        style={{ backgroundColor: "#F4F4F4" }}
-      >
-        <div className="w-screen h-full bg-white">
-          {/* {activeTab === "dashboard" && <DashboardContent />}
+      <SessionProvider>
+        <main
+          className="flex-1 overflow-auto"
+          style={{ backgroundColor: "#F4F4F4" }}
+        >
+          <div className="w-screen h-full bg-white">
+            {/* {activeTab === "dashboard" && <DashboardContent />}
           {activeTab === "search" && <SearchContent />}
           {activeTab === "groups" && <GroupsContent />} */}
-          {activeTab === "profile" && <Profile />}
-        </div>
-      </main>
+            {activeTab === "profile" && <Profile />}
+          </div>
+        </main>
+      </SessionProvider>
     </div>
   );
 };
