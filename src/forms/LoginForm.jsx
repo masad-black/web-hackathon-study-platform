@@ -44,7 +44,7 @@ export default function LoginForm() {
         setError("Invalid email or password");
       } else {
         // Redirect to the callback URL or dashboard
-        router.push("http://localhost:3000/");
+        router.push("/");
       }
 
       //   router.push("/dashboard");
@@ -56,7 +56,7 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-linear-to-br from-blue-50 to-indigo-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         {/* Login Form */}
         <div className="bg-white py-8 px-6 shadow rounded-lg sm:px-10">
@@ -64,7 +64,7 @@ export default function LoginForm() {
             {error && (
               <div className="bg-red-50 border border-red-200 rounded-md p-4">
                 <div className="flex">
-                  <div className="flex-shrink-0">
+                  <div className="flex-0">
                     <svg
                       className="h-5 w-5 text-red-400"
                       viewBox="0 0 20 20"
