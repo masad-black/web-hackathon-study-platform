@@ -21,16 +21,14 @@ export const GET = async (req, { params }) => {
 
     // Extract id from URL params
 
-    const requestedId = params?.id;
-    console.log(requestedId);
-    console.log(session);
-    // Compare both IDs
-    if (sessionUserId !== requestedId) {
-      return NextResponse.json(
-        { message: "Access denied — You can only access your own data" },
-        { status: 403 }
-      );
-    }
+    // console.log(session);
+    // // Compare both IDs
+    // if (sessionUserId !== requestedId) {
+    //   return NextResponse.json(
+    //     { message: "Access denied — You can only access your own data" },
+    //     { status: 403 }
+    //   );
+    // }
 
     // ✅ Continue with DB query or logic
     // const userData = await User.findById(requestedId);
